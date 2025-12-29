@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Upload / temp data (若是暫存上傳檔案)
+upload/*
+!upload/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

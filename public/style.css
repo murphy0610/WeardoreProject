@@ -1,0 +1,1120 @@
+:root {
+  --sidebar-w: 260px;
+  --maxw: 1100px;
+}
+
+/* reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Noto Serif TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #050506;
+  color: #f9fafb;
+  display: flex;
+}
+
+/* sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: 210px;
+  background: #0b0b0d;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-bottom: 0.5rem;
+  border-right: 1px solid #23232a;
+}
+.app-title {
+  font-family: "WindSong", "Noto Serif TC", serif;
+  font-size: 2.3rem;
+  margin: 1.2rem 1.2rem 0.8rem;
+  letter-spacing: 3px;
+}
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  gap: 0.75rem;
+}
+.nav-item {
+  appearance: none;
+  background: #151518;
+  color: #f9fafb;
+  border-radius: 18px;
+  border: 1px solid #303038;
+  cursor: pointer;
+  padding: 0.8rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.02);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+.nav-item:hover {
+  background: #1d1d22;
+  transform: translateY(-1px);
+}
+.nav-item.active {
+  background: #26262f;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.6), 0 12px 24px rgba(0,0,0,0.4);
+}
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.arrow-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.18s ease;
+}
+.nav-item.active .arrow-icon {
+  transform: rotate(90deg);
+}
+.nav-label {
+  font-size: 1.02rem;
+}
+.sidebar-footer {
+  margin-top: auto;
+  padding: 0.75rem 1.2rem 1.2rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.drawer-toggle {
+  position: absolute;
+  right: -2.4rem;
+  top: 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #3b3b45;
+  background: #18181c;
+  color: #f5f5f5;
+  cursor: pointer;
+  padding: 0.2rem 0.55rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* container */
+.container {
+  max-width: var(--maxw);
+  padding: 1.6rem 2.5rem;
+  margin: 0 auto;
+  width: calc(100vw - var(--sidebar-w));
+}
+.view {
+  display: none;
+  animation: fade 0.2s ease;
+}
+.view.show {
+  display: block;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+h1, h2, h3 { margin-top: 0; }
+h2 { font-size: 2rem; margin-bottom: 0.3rem; }
+.muted { color: #9ca3af; }
+
+/* home */
+.home-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr;
+  gap: 1.5rem;
+}
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.home-outfit {
+  margin-top: 0.3rem;
+  min-height: 160px;
+  white-space: pre-wrap;
+}
+.home-actions {
+  margin-top: 0.6rem;
+}
+.home-actions button {
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #4b4b59;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.home-actions button:hover { background: #374151; }
+
+.home-side-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.city-select-label {
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.city-select-label select {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #33333c;
+  background: #151518;
+  color: #f9fafb;
+}
+
+/* cards */
+.card {
+  border: 1px solid #2f2f39;
+  border-radius: 18px;
+  padding: 1.1rem 1.2rem;
+  background: #121216;
+  color: #f5f5f5;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+}
+.cards {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+/* forms */
+.inline-form {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.inline-form input,
+.inline-form select,
+.profile-form input,
+.profile-form select {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #33333c;
+  border-radius: 999px;
+  background: #151518;
+  color: #f3f4f6;
+}
+.inline-form button,
+.chat-form button,
+.profile-form button {
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #4b4b59;
+  background: #1f2937;
+  color: #f9fafb;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.inline-form button:hover,
+.chat-form button:hover,
+.profile-form button:hover {
+  background: #374151;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+.filters input,
+.filters select {
+  background: #151518;
+  border-radius: 999px;
+  border: 1px solid #33333c;
+  color: #f9fafb;
+  padding: 0.6rem 0.9rem;
+}
+input::placeholder { color: #6b7280; }
+
+/* closet groups */
+.closet-group { margin-top: 1.8rem; }
+.closet-group h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+}
+
+.cards .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0.9rem 1rem 1.1rem;
+  gap: 0.5rem;
+}
+
+.card-thumb {
+  width: 100%;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.3rem;
+}
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-info strong { font-size: 1rem; }
+.card-buttons {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.card-buttons button { flex: 1 1 auto; }
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  background: #1f2937;
+  border: 1px solid #374151;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  margin-right: 0.25rem;
+  color: #e5e7eb;
+}
+
+/* 水平卡片：左文字 / 右圖片 */
+.card-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1rem 1.2rem;
+}
+
+/* 左側文字 */
+.card-horizontal .card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* 右側圖片 */
+.card-horizontal .card-thumb {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-horizontal .card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 按鈕列 */
+.card-horizontal .card-buttons {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* chat */
+.chat-area {
+  border-radius: 18px;
+  padding: 1.1rem;
+  min-height: 260px;
+  background: #111116;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+}
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+.msg {
+  display: flex;
+  margin-bottom: 0.4rem;
+}
+.msg .bubble {
+  padding: 0.55rem 0.9rem;
+  border-radius: 14px;
+  max-width: 80%;
+  font-size: 0.98rem;
+}
+.msg.user { justify-content: flex-end; }
+.msg.user .bubble {
+  background: #1d3557;
+  color: #f9fafb;
+}
+.msg.bot .bubble {
+  background: #18181e;
+  color: #e5e7eb;
+}
+.chat-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.chat-form input {
+  flex: 1;
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #33333c;
+  background: #151518;
+  color: #f9fafb;
+}
+
+/* profile */
+.profile-form {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 520px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.chips label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+.reco {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* 大頭貼 */
+.profile-avatar { margin-top: 1rem; }
+.profile-avatar img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #4b4b59;
+  background: #111111;
+  display: none;
+}
+
+/* range（怕冷指數） */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: #2b2b2f;
+  outline: none;
+  cursor: pointer;
+  margin-top: 8px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d97706;
+  cursor: pointer;
+  margin-top: -6px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d97706;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track,
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 4px;
+  background: #3b3b40;
+}
+
+/* weather cards */
+.wx-brief {
+  background: radial-gradient(circle at top left, #1d3557 0, #111116 55%);
+}
+.wx-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.wx-day {
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid #2f2f39;
+  background: #151519;
+  font-size: 0.9rem;
+}
+.wx-day strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.wx-note {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* RWD */
+@media (max-width: 920px) {
+  :root { --sidebar-w: 220px; }
+  .inline-form {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+  }
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 680px) {
+  body { flex-direction: column; overflow-x: hidden; }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: var(--sidebar-w);
+    min-width: 200px;
+    z-index: 20;
+  }
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.2rem 1.3rem;
+    margin-top: 3.2rem;
+  }
+  .drawer-toggle { right: 0.8rem; }
+}
+
+/* 卡片外層：一排可以擺多張卡片 */
+.cards {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 1.2rem;
+}
+
+/* 文字在左、圖片在右的橫向卡片 */
+.cards .card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1rem 1.4rem;
+}
+
+/* 左側文字區塊 */
+.cards .card .card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* 右側圖片區塊 */
+.cards .card .card-thumb {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cards .card .card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 想完整顯示不裁切可以改成 contain */
+}
+
+/* 按鈕列 */
+.cards .card .card-buttons {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* 手機版：螢幕太窄時改回上下排列 */
+@media (max-width: 768px) {
+  .cards .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cards .card .card-thumb {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    align-self: flex-end;
+  }
+}
+
+/* New block*/
+
+/* tryon 推薦圖片：縮小版 */
+#tryon-reco-grid{
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px); /* 每張卡固定寬度 */
+  gap: 12px;
+  justify-content: start; /* 靠左排 */
+}
+
+#tryon-reco-grid .tryon-reco-item{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#tryon-reco-grid .tryon-reco-item img{
+  width: 150px;
+  height: 120px;          /* 這裡控制高度（改更小就更小） */
+  object-fit: cover;      /* 不變形裁切 */
+  display: block;
+}
+
+#tryon-reco-grid .tryon-reco-meta{
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/*12 21*/
+
+/* =========================
+   Closet：新增表單只顯示「品項名稱 / 類別 / 選擇檔案」
+   （不改 JS，只做隱藏+排版）
+========================= */
+
+/* 1) 隱藏你暫時不用的 4 個下拉 */
+#closet #item-form select[name="articleType"],
+#closet #item-form select[name="baseColour"],
+#closet #item-form select[name="season"],
+#closet #item-form select[name="usage"]{
+  display: none !important;
+}
+
+/* 2) 重新排版新增列（欄位變少後不會拉很長） */
+#closet #item-form.inline-form{
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr 1.4fr auto; /* 名稱 / 類別 / 檔案 / 按鈕 */
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* 3) 美化「選擇檔案」的外觀（不同瀏覽器效果不完全一樣，但會更乾淨） */
+#closet #item-form input[type="file"]{
+  width: 100%;
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+}
+
+/* 4) 你想衣櫥卡片只看「名稱 + 類別」：把顏色/款式那行 & tag 隱藏 */
+#closet .card-info .muted,
+#closet .card-info .tag{
+  display: none !important;
+}
+
+/* 5) 卡片更乾淨：標題更清楚、按鈕間距更舒服 */
+#closet .card-info strong{
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+#closet .card-buttons{
+  gap: 0.5rem;
+}
+
+/* =========================
+   Tryon 推薦區：圖片太大 -> 縮小+做格狀
+========================= */
+#tryon #tryon-reco-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+#tryon .tryon-reco-item img{
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+}
+#tryon .tryon-reco-meta{
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+
+/* ===== Closet UI polish (display-only) ===== */
+
+/* 1) 隱藏「暫時手動標籤」欄位：款式/顏色/季節/場合（不改程式，只是不顯示） */
+.inline-form label:has(select[name="articleType"]),
+.inline-form label:has(select[name="baseColour"]),
+.inline-form label:has(select[name="season"]),
+.inline-form label:has(select[name="usage"]) {
+  display: none !important;
+}
+
+/* 2) 讓三個主要欄位（名稱 / 類別 / 選擇檔案）看起來一致 */
+.inline-form input,
+.inline-form select,
+.inline-form input[type="file"]{
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* 3) 反白狀態（有填值 / 有選檔） */
+.inline-form input.is-filled,
+.inline-form select.is-filled,
+.inline-form input[type="file"].is-filled {
+  background: #eef2ff !important;
+  color: #0b0b0d !important;
+  border-color: rgba(99, 102, 241, 0.8) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.22) !important;
+}
+
+/* 4) focus 狀態也順便做漂亮一點 */
+.inline-form input:focus,
+.inline-form select:focus,
+.inline-form input[type="file"]:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.85);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.22);
+}
+
+/* 5) 美化檔案選擇按鈕（Edge/Chrome 支援） */
+.inline-form input[type="file"]::file-selector-button {
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #e9e9ef;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  margin-right: 0.8rem;
+  cursor: pointer;
+}
+.inline-form input[type="file"].is-filled::file-selector-button {
+  background: rgba(99, 102, 241, 0.9);
+  border-color: rgba(99, 102, 241, 0.9);
+  color: #ffffff;
+}
+
+/* 6) 美化卡片上的「用我搭配 / 刪除」按鈕 */
+.card-buttons {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.card-buttons button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  color: #f0f1f6;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.card-buttons button:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.22);
+  transform: translateY(-1px);
+}
+
+.card-buttons button:active {
+  transform: translateY(0px);
+}
+
+/* icon（用 CSS 加，不改你原本 HTML/JS 產生的文字） */
+.card-buttons button[data-act="rec"]::before {
+  content: "✨";
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.card-buttons button[data-act="del"]::before {
+  content: "🗑️";
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* 刪除按鈕做成偏警示色 */
+.card-buttons button[data-act="del"] {
+  border-color: rgba(255, 99, 99, 0.35);
+  background: rgba(255, 99, 99, 0.10);
+}
+
+.card-buttons button[data-act="del"]:hover {
+  background: rgba(255, 99, 99, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 99, 99, 0.12);
+}
+
+/* ===== Home premium polish ===== */
+#home .home-lead{
+  margin: .25rem 0 1.1rem;
+  max-width: 72ch;
+  color: rgba(255,255,255,.72);
+  line-height: 1.75;
+  letter-spacing: .2px;
+}
+
+#home h2{
+  letter-spacing: .6px;
+}
+
+#home .home-outfit{
+  /* 讓兩段式文字很好讀 */
+  white-space: pre-line;       /* 保留換行但不會像 pre-wrap 那麼「硬」 */
+  line-height: 1.9;
+  font-size: 0.98rem;
+  color: rgba(255,255,255,.86);
+}
+
+#home .home-outfit strong{
+  color: rgba(255,255,255,.95);
+}
+
+#home .wx-day{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: .85rem 1rem;
+}
+
+#home .wx-day strong{
+  letter-spacing: .4px;
+}
+
+#home .wx-note{
+  display: none !important; /* 保險：就算你沒刪掉，也不會出現 */
+}
+
+
+
+/* ===== Tryon：隱藏工程/Debug 區，只留使用者需要看到的 ===== */
+#tryon #tryon-result,
+#tryon .tryon-result,
+#tryon .json-result,
+#tryon .result-json,
+#tryon .analysis-json,
+#tryon [data-role="json-result"] {
+  display: none !important;
+}
+/* 推薦卡只顯示圖片 */
+#tryon .tryon-reco-meta,
+#tryon #tryon-reco-status {      /* 如果你連 “共X件推薦” 也不想顯示 */
+  display: none !important;
+}
+/* ===== Tryon 頁面質感化（只改顯示） ===== */
+
+/* 白色 textarea 改成深色玻璃感 */
+#tryon #tryon-text{
+  width: 100%;
+  background: rgba(255,255,255,.045) !important;
+  color: rgba(255,255,255,.92) !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  min-height: 140px !important;
+  line-height: 1.75 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+#tryon #tryon-text::placeholder{
+  color: rgba(255,255,255,.35) !important;
+}
+
+#tryon #tryon-text:focus{
+  outline: none !important;
+  border-color: rgba(122,162,255,.55) !important;
+  box-shadow: 0 0 0 4px rgba(122,162,255,.18), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+
+/* 主按鈕更像「立即推薦」 */
+#tryon #tryon-submit{
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: .5px !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06)) !important;
+  color: rgba(255,255,255,.92) !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35) !important;
+  transition: transform .15s ease, filter .15s ease, opacity .15s ease;
+}
+#tryon #tryon-submit:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+#tryon #tryon-submit:disabled{
+  opacity: .55 !important;
+  transform: none !important;
+}
+
+/* 推薦卡片：不要裁切、圖片自動貼齊卡片寬度 */
+#tryon .tryon-reco-item{
+  border-radius: 18px;
+  overflow: visible; /* ✅ 不要 hidden，避免卡片把圖片切掉 */
+}
+
+#tryon .tryon-reco-item img{
+  width: 100%;        /* ✅ 不要寫死 220px */
+  height: 220px;      /* 高度你想大一點就 240/260 */
+  object-fit: contain; /* ✅ 完整顯示不裁切 */
+  object-position: center;
+  display: block;
+
+  background: rgba(255,255,255,.92); /* 白底更乾淨 */
+  border-radius: 18px;
+  padding: 14px;      /* 衣服不要貼邊 */
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+
+/* 如果你已經不想顯示 meta（檔名/score），直接整塊隱藏 */
+#tryon .tryon-reco-meta{
+  display: none !important;
+}
+
+
+/* ===== Sidebar collapse (恢復側欄伸縮) ===== */
+
+/* 收合時把 sidebar 寬度變小，container 會自動變寬 */
+body.sidebar-collapsed { --sidebar-w: 92px; }
+
+/* sidebar 收合樣式 */
+.sidebar.closed {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+}
+
+/* 收合時隱藏文字，只留 icon/箭頭 */
+.sidebar.closed .nav-label { display: none; }
+.sidebar.closed .app-title {
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  margin: 1.1rem 0.6rem 0.8rem;
+  text-align: center;
+}
+
+/* 讓 nav item 更像 icon 按鈕 */
+.sidebar.closed .nav-item {
+  justify-content: center;
+  padding: 0.75rem 0.8rem;
+}
+
+/* 收合時 footer 也收起來 */
+.sidebar.closed .sidebar-footer { display: none; }
+
+/* 讓 toggle 按鈕位置不亂跑 */
+.sidebar.closed .drawer-toggle {
+  right: -2.2rem;
+}
+
+/* =========================
+   Profile premium polish
+   ========================= */
+
+/* 只作用在 #profile 這個 view */
+#profile{
+  /* 整頁背景增加一點層次，不會單調黑 */
+  background:
+    radial-gradient(900px 420px at 15% 10%, rgba(99,102,241,.10), transparent 60%),
+    radial-gradient(700px 380px at 85% 25%, rgba(56,189,248,.08), transparent 62%);
+}
+
+/* 標題下那句說明更精緻 */
+#profile .muted{
+  color: rgba(255,255,255,.68);
+  line-height: 1.75;
+  max-width: 70ch;
+}
+
+/* 表單本體做成大卡片 */
+#profile #profile-form{
+  max-width: 760px;
+  padding: 1.25rem 1.3rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.035);
+  box-shadow: 0 18px 40px rgba(0,0,0,.42);
+  backdrop-filter: blur(10px);
+}
+
+/* 讓每一列 label / input 對齊（不需要改 HTML） */
+#profile #profile-form label{
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* input/select 統一質感 */
+#profile #profile-form input[type="text"],
+#profile #profile-form input[type="number"],
+#profile #profile-form select{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  color: rgba(255,255,255,.92);
+  padding: .7rem .9rem;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+#profile #profile-form input:focus,
+#profile #profile-form select:focus{
+  outline: none;
+  border-color: rgba(99,102,241,.65);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.16);
+}
+
+/* 風格偏好：把 checkbox 做成精品膠囊 chip（Edge 支援 :has） */
+#profile #style-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+#profile #style-chips label{
+  grid-template-columns: 1fr; /* 因為這行是 label 包 input + 文字 */
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, background .18s ease, border-color .18s ease;
+}
+
+#profile #style-chips label:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.06);
+}
+
+/* 勾選後：淡紫高級感 */
+#profile #style-chips label:has(input:checked){
+  border-color: rgba(99,102,241,.55);
+  background: rgba(99,102,241,.14);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+/* 讓 checkbox 不那麼搶戲 */
+#profile #style-chips input[type="checkbox"]{
+  width: 16px;
+  height: 16px;
+  accent-color: #6366f1;
+}
+
+/* 送出按鈕更像品牌主 CTA */
+#profile #profile-form button[type="submit"]{
+  margin-top: .4rem;
+  width: 100%;
+  border-radius: 999px;
+  padding: .85rem 1.1rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  box-shadow: 0 14px 34px rgba(0,0,0,.38);
+}
+
+#profile #profile-form button[type="submit"]:hover{
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+}
+
+/* 大頭貼區：讓預覽看起來像一個展示卡 */
+#profile .profile-avatar{
+  display: grid;
+  gap: .7rem;
+  margin-top: 1.1rem;
+}
+
+#profile #profile-avatar-preview{
+  display: block !important;
+  width: 160px;
+  height: 160px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: rgba(255,255,255,.04);
+  border: 2px solid rgba(255,255,255,.14);
+  box-shadow: 0 18px 40px rgba(0,0,0,.40);
+}
+
+/* 推薦建議區卡片更精緻 */
+#profile #recommendations .card{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,.40);
+}
+
+#profile #recommendations .card .card-info{
+  line-height: 1.75;
+  color: rgba(255,255,255,.88);
+}
+
+/* 推薦卡片間距更舒服 */
+#profile #recommendations{
+  margin-top: 1.2rem;
+  display: grid;
+  gap: .8rem;
+}
+
+/* 隱藏側欄：試衣間 */
+.nav-item[data-target="fitting"]{
+  display: none !important;
+}
+/* 連同試衣間頁面整頁隱藏 */
+#fitting{
+  display: none !important;
+}

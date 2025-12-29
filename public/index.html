@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>穿搭小站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=WindSong:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 側邊欄 -->
+  <aside class="sidebar">
+    <div class="app-title">穿搭小站</div>
+
+    <nav class="sidebar-list">
+      <button class="nav-item" data-target="home">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">首頁</span>
+      </button>
+
+      <button class="nav-item" data-target="closet">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">我的衣櫥</span>
+      </button>
+
+      <button class="nav-item" data-target="assistant">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">助理</span>
+      </button>
+
+      <button class="nav-item" data-target="tryon">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">穿搭推薦</span>
+      </button>
+
+      <button class="nav-item" data-target="fitting">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">試衣間</span>
+      </button>
+
+      <button class="nav-item" data-target="profile">
+        <span class="nav-icon">
+          <svg viewBox="0 0 16 16" class="arrow-icon" aria-hidden="true">
+            <path d="M5 3l6 5-6 5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="nav-label">基本資料</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      © <span id="year"></span> Wardrobe
+    </div>
+
+    <button id="drawer-toggle" class="drawer-toggle" aria-label="切換側邊欄" aria-expanded="true">☰</button>
+  </aside>
+
+  <!-- 主要內容 -->
+  <main class="container">
+    <!-- 首頁 -->
+    <section id="home" class="view show">
+      <h2>首頁</h2>
+      <p class="home-lead">
+        今天怎麼穿，我先替你把關。左邊是你的穿搭提案，右邊整理了接下來幾天的天氣小卡，出門前看一眼就安心。
+      </p>
+      <div class="home-grid">
+        <!-- 左：今日穿搭 -->
+        <section class="card home-main wx-brief">
+          <div class="home-side-header">
+            <h3>今日穿搭提案</h3>
+            <div class="city-select-label">
+              <span>選擇城市</span>
+              <select id="city-select">
+                <option value="taipei">臺北市</option>
+                <option value="new_taipei">新北市</option>
+                <option value="taoyuan">桃園市</option>
+                <option value="taichung">臺中市</option>
+                <option value="tainan">臺南市</option>
+                <option value="kaohsiung">高雄市</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="home-weather-brief" class="wx-card muted">正在載入天氣⋯⋯</div>
+          <div id="home-outfit-text" class="home-outfit">我正在根據天氣幫你想今天要穿什麼⋯⋯</div>
+
+          <div class="home-actions">
+            <button id="refresh-outfit" type="button">再給我一版</button>
+          </div>
+        </section>
+
+        <!-- 右：天氣小幫手 -->
+        <section class="card">
+          <h3>天氣小幫手</h3>
+          <div id="home-weather-today" class="wx-today muted">今日天氣載入中⋯⋯</div>
+          <div class="wx-list" id="home-weather-next"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 我的衣櫥 -->
+    <section id="closet" class="view">
+      <h2>我的衣櫥</h2>
+
+      <form id="item-form" class="inline-form" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="品項名稱（例如：白T、牛仔褲）" required />
+
+        <select name="subcategory" required>
+          <option value="">類別</option>
+          <option value="top">上衣</option>
+          <option value="bottom">下身</option>
+          <option value="dress">連身</option>
+        </select>
+
+        <select name="articleType" id="articleType">
+          <option value="">款式（articleType）</option>
+        </select>
+
+        <select name="baseColour" id="baseColour">
+          <option value="">顏色（baseColour）</option>
+        </select>
+
+        <select name="season" id="season">
+          <option value="">季節（season）</option>
+        </select>
+
+        <select name="usage" id="usage">
+          <option value="">場合（usage）</option>
+        </select>
+
+        <input type="file" name="photo" accept="image/*" />
+        <button type="submit">新增</button>
+      </form>
+
+      <div class="filters">
+        <input id="search" type="text" placeholder="搜尋名稱 / 款式 / 顏色..." />
+        <select id="filter-subcategory">
+          <option value="">全部類別</option>
+          <option value="top">上衣</option>
+          <option value="bottom">下身</option>
+          <option value="dress">連身</option>
+        </select>
+      </div>
+
+      <div id="closet-lists">
+        <div class="closet-group">
+          <h3>上衣</h3>
+          <ul id="top-list" class="cards"></ul>
+        </div>
+        <div class="closet-group">
+          <h3>下身</h3>
+          <ul id="bottom-list" class="cards"></ul>
+        </div>
+        <div class="closet-group">
+          <h3>連身</h3>
+          <ul id="dress-list" class="cards"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 助理 -->
+    <section id="assistant" class="view">
+      <h2>穿搭助理</h2>
+      <p class="muted">
+        跟我說今天的溫度、場合、想要的感覺，我會像百貨公司專櫃的穿搭顧問一樣，幫你想好要穿什麼。
+      </p>
+
+      <div class="card chat-area">
+        <div id="chat" class="chat-log"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="跟我說：你在哪裡/幾點出門、今天大概幾度、要去哪裡、想要什麼氣質（俐落/溫柔/高級/休閒）…我來幫你配一整套。"
+          />
+          <button type="submit">送出</button> 
+        </form>
+      </div>
+    </section>
+
+    <section id="tryon" class="view">
+      <h2>穿搭推薦</h2>
+      <p class="muted">
+        跟我說今天要去哪、想要什麼氣氛。我會替你挑幾件最合適的單品，讓你省下搭配的煩惱。
+      </p>
+
+      <div class="card" style="margin-top: 1rem;">
+        <form id="tryon-form" class="card-info">
+          <label for="tryon-text" class="muted">
+            例如：晚上約會、想看起來乾淨有質感但不要太正式／或：面試，想穩重俐落、怕冷
+          </label>
+          <textarea
+            id="tryon-text"
+            rows="4"
+            style="width: 100%; margin-top: 0.5rem;"
+          ></textarea>
+
+          <div class="card-buttons" style="margin-top: 1rem;">
+            <button type="submit" id="tryon-submit">分析成標籤 JSON</button>
+          </div>
+
+          <div class="panel" id="recommendations-panel">
+            <h3>推薦衣物</h3>
+            <div id="recommendation-grid" class="recommendation-grid"></div>
+            <p id="recommendation-empty" class="muted" style="display:none;">目前沒有推薦結果。</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top: 1rem;">
+        <div class="card-info">
+          <strong>分析結果（JSON）</strong>
+          <pre
+            id="tryon-result"
+            style="margin-top: 0.5rem; white-space: pre-wrap; word-break: break-all;"
+          ></pre>
+        </div>
+      </div>
+      <div class="card tryon-reco-card">
+        <div class="card-info">
+          <strong>推薦衣物</strong>
+          <div id="tryon-reco-status" class="muted" style="margin-top: 0.5rem;">（尚未產生推薦）</div>
+          <div id="tryon-reco-grid" class="tryon-reco-grid"></div>
+        </div>
+      </div>
+
+    </section>
+    
+    <!-- 基本資料 -->
+    <section id="profile" class="view">
+      <h2>基本資料</h2>
+      <p class="muted">這些資訊只會存在你自己的瀏覽器，用來做簡單的個人化建議。</p>
+
+      <form id="profile-form" class="profile-form">
+        <label>
+          大頭貼
+          <input type="file" id="profile-avatar-input" accept="image/*" />
+        </label>
+
+        <label>
+          性別
+          <select name="gender">
+            <option value="">不指定</option>
+            <option value="female">女生</option>
+            <option value="male">男生</option>
+            <option value="other">其他 / 不透露</option>
+          </select>
+        </label>
+
+        <label>
+          身高（cm）
+          <input type="number" name="height" min="120" max="220" />
+        </label>
+
+        <label>
+          體型
+          <select name="build">
+            <option value="">不指定</option>
+            <option value="slim">偏瘦</option>
+            <option value="average">一般</option>
+            <option value="curvy">微肉 / 有線條</option>
+          </select>
+        </label>
+
+        <label>
+          風格偏好（可多選）
+          <div id="style-chips" class="chips">
+            <label><input type="checkbox" value="休閒" /> 休閒</label>
+            <label><input type="checkbox" value="正式" /> 正式</label>
+            <label><input type="checkbox" value="極簡" /> 極簡</label>
+            <label><input type="checkbox" value="街頭" /> 街頭</label>
+            <label><input type="checkbox" value="可愛" /> 可愛</label>
+          </div>
+        </label>
+
+        <label>
+          怕冷指數（1 不怕冷 ～ 10 超怕冷）
+          <input type="range" name="coldness" min="1" max="10" value="5" />
+        </label>
+
+        <button type="submit">儲存資料</button>
+      </form>
+
+      <div class="profile-avatar">
+        <img id="profile-avatar-preview" alt="我的照片" />
+      </div>
+
+      <div id="recommendations" class="reco"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
